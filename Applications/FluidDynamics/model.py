@@ -24,12 +24,19 @@ def initialisation(matrix_size):
     return(matrix_density, matrix_direction)
 
 def update_density(matrix_direction, matrix_size):
-    # Fill an empty density matrix
+    """
+    Returns a density matrix given a direction matrix
+    
+    Parameters :
+    matrix_direction: Direction of the fluid for the next step
+    matrix_size : size of the matrix
+
+    Returns :
+    numpy.ndarray : the new density matrix
+    """
     new_density, _ = initialisation(matrix_size)
     for i in range(0, len(matrix_direction)-1):
-        print(i)
-        for j in range(0, len(matrix_direction[0])-2):
-            print(j)
+        for j in range(0, len(matrix_direction[0])-1):
             if j==0 and i==0:
                 new_density = Update_rules.col0_UpperBoarder(new_density, matrix_direction, i ,j)
             elif j==0 and i==len(matrix_direction):
@@ -48,6 +55,41 @@ def update_density(matrix_direction, matrix_size):
 
     return(new_density)
     
+def transition_func(matrix_density, matrix_direction):
+    """
+    Attributes a direction to each unit of fluid and update the density matrix
+    
+    Parameters :
+    matrix_density: Number of unit of fluid in each cell
+    matrix_direction: Direction of the fluid for the next step
+
+    Returns :
+    
+    """
+    for i in range(0, np.shape(matrix_density)[0]):
+        for j in range(0, np.shape(matrix_density)[1]):
+            if j==0 and i==0 and matrix_density[i,j]!=0:
+                matrix_direction[i][j] = Directions_rules.col0_UpperBoarder(int(matrix_density[i,j]))
+            elif j==0 and i==len(matrix_direction) and matrix_density[i,j]!=0:
+                matrix_direction[i][j] = Directions_rules.col0_LowerBoarder(int(matrix_density[i,j]))
+            elif j==0 and i!=0 and i!=len(matrix_direction) and matrix_density[i,j]!=0:
+                matrix_direction[i][j] = Directions_rules.col0_LowerBoarder(int(matrix_density[i,j]))
+            elif j==1 and i==0 and matrix_density[i,j]!=0:
+                matrix_direction[i][j] = Directions_rules.col1_UpperBoarder(int(matrix_density[i,j]))
+            elif j==1 and i==len(matrix_direction) and matrix_density[i,j]!=0:
+                matrix_direction[i][j] = Directions_rules.col1_LowerBoarder(int(matrix_density[i,j]))
+            elif j==1 and i!=0 and i!=len(matrix_direction) and matrix_density[i,j]!=0:
+                matrix_direction[i][j] = Directions_rules.col1_Default(int(matrix_density[i,j]))
+            elif j!=0 and i==0 and matrix_density[i,j]!=0:
+               matrix_direction[i][j] = Directions_rules.upperBoarder(int(matrix_density[i,j]))
+            elif j!=0 and i==(len(matrix_direction)) and matrix_density[i,j]!=0:
+                matrix_direction[i][j]= Directions_rules.lowerBoarder(int(matrix_density[i,j]))
+            elif matrix_density[i,j]!=0:
+                matrix_direction[i][j] = Directions_rules.default(int(matrix_density[i,j]))
+
+    matrix_density=update_density(matrix_direction, np.shape(matrix_density))
+
+    return matrix_density
 
 class Directions_rules:
     """
