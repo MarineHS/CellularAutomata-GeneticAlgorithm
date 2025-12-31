@@ -10,7 +10,7 @@ The repository is structured into three main parts:
 
 **Part 2: Implementation of the genetic algorithm** — folder *GeneticAlgorithm*
 
-**Part 3: Applications** — :construction: *Under construction*.
+**Part 3: Applications** — folder *Applications*.
 
 
 ## What are cellular automata?
@@ -60,14 +60,14 @@ As one might expect, this method draws heavy inspiration from evolutionary biolo
 After their introduction in computer science, cellular automata (CA) have been widely used in the physical and natural sciences to model phenomena such as galaxy formation, disease epidemics, and wildfires.
 
 In this section, I use cellular automata in two distinct applications:
-- to model the dynamic of a steady fluid flow considering square particles,
-- in combination with a genetic algorithm, to search for specific spatial patterns.
+- in combination with a genetic algorithm, to search for specific spatial patterns
+- to model the dynamic of a steady fluid flow 
 
 
 ## Conclusion: Why use CA? 
 According to Wolfram, CA provide a clearer and often more accurate way to model complex natural systems than traditional mathematical approaches such as differential equations. While mathematical models describe the average behaviour of a system, CA capture the properties of individual elements, and their transition rules tend to be more intuitive. That said, CA and mathematical models are complementary: CA reveal how global behaviour emerges from individual actions.
 
-Although mathematical models have been extensively studied, much remains unexplored with CA. Applying CA to real-world scenarios requires frameworks that can incorporate observational data. In addition, most practical applications still rely on manually defined rules, originally discovered through extensive testing and evaluation. Using genetic algorithms to infer rules that align with field data offers a promising avenue for future development
+Although mathematical models have been extensively studied, much remains unexplored with CA. Applying CA to real-world scenarios requires frameworks that can incorporate observational data. In addition, most practical applications still rely on manually defined rules, originally discovered through extensive testing and evaluation. Using genetic algorithms to infer rules that align with field data offers a promising avenue for future developments.
 
 
 # Bibliography
